@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Caixa de Mercado</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; }
+    h1 { font-size: 1.4rem; color: #1a3ec8; }
+    input { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; }
+    button { width: 100%; padding: 10px; background: #1a3ec8; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; margin-top: 8px; }
+    button:hover { background: #1430a0; }
+    #resultados { margin-top: 16px; display: none; }
+    .resultado-item { background: #f0f4ff; border-left: 4px solid #1a3ec8; padding: 10px 14px; margin: 6px 0; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Sistema de Caixa de Mercado</h1>
+
+  <input type="number" id="val1" placeholder="Valor 1">
+  <input type="number" id="val2" placeholder="Valor 2">
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultados">
+    <div class="resultado-item" id="soma"></div>
+    <div class="resultado-item" id="subtracao"></div>
+    <div class="resultado-item" id="multiplicacao"></div>
+    <div class="resultado-item" id="divisao"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const a = parseFloat(document.getElementById("val1").value);
+      const b = parseFloat(document.getElementById("val2").value);
+
+      if (isNaN(a) || isNaN(b)) {
+        alert("Por favor, preencha os dois campos com números válidos.");
+        return;
+      }
+
+      document.getElementById("soma").textContent = `Soma: ${a} + ${b} = ${a + b}`;
+      document.getElementById("subtracao").textContent = `Subtração: ${a} - ${b} = ${a - b}`;
+      document.getElementById("multiplicacao").textContent = `Multiplicação: ${a} × ${b} = ${a * b}`;
+      document.getElementById("divisao").textContent = b !== 0
+        ? `Divisão: ${a} ÷ ${b} = ${(a / b).toFixed(2)}`
+        : "Divisão: não é possível dividir por zero.";
+
+      document.getElementById("resultados").style.display = "block";
+    }
+  </script>
+</body>
+</html>

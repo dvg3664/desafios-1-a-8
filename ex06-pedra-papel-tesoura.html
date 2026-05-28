@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedra, Papel e Tesoura</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 20px; text-align: center; }
+    h1 { font-size: 1.4rem; color: #1a3ec8; }
+    .opcoes { display: flex; gap: 12px; justify-content: center; margin: 20px 0; }
+    .opcoes button { font-size: 2.5rem; background: #f0f4ff; border: 2px solid #1a3ec8; border-radius: 12px; padding: 14px 20px; cursor: pointer; transition: background 0.2s; }
+    .opcoes button:hover { background: #d0daff; }
+    #resultado { margin-top: 16px; padding: 14px; border-radius: 8px; font-size: 1.1rem; font-weight: bold; display: none; }
+    .ganhou { background: #eaffea; color: #27ae60; border-left: 4px solid #27ae60; }
+    .perdeu { background: #ffeaea; color: #c0392b; border-left: 4px solid #c0392b; }
+    .empate { background: #fff8e1; color: #e67e22; border-left: 4px solid #e67e22; }
+    #placar { margin-top: 20px; font-size: 1.1rem; color: #333; }
+    #placar span { font-weight: bold; color: #1a3ec8; }
+  </style>
+</head>
+<body>
+  <h1>Pedra, Papel e Tesoura</h1>
+  <p>Escolha sua jogada:</p>
+
+  <div class="opcoes">
+    <button onclick="jogar('pedra')" title="Pedra">✊</button>
+    <button onclick="jogar('papel')" title="Papel">✋</button>
+    <button onclick="jogar('tesoura')" title="Tesoura">✌️</button>
+  </div>
+
+  <div id="resultado"></div>
+
+  <div id="placar">
+    Você: <span id="pVoce">0</span> |
+    Máquina: <span id="pMaquina">0</span> |
+    Empates: <span id="pEmpate">0</span>
+  </div>
+
+  <script>
+    const opcoes = ["pedra", "papel", "tesoura"];
+    const emojis = { pedra: "✊", papel: "✋", tesoura: "✌️" };
+    let placar = { voce: 0, maquina: 0, empate: 0 };
+
+    function jogar(escolhaJogador) {
+      const escolhaMaquina = opcoes[Math.floor(Math.random() * 3)];
+      const resultEl = document.getElementById("resultado");
+      let texto, classe;
+
+      if (escolhaJogador === escolhaMaquina) {
+        texto = `Empate! Ambos escolheram ${emojis[escolhaJogador]} ${escolhaJogador}.`;
+        classe = "empate";
+        placar.empate++;
+      } else if (
+        (escolhaJogador === "pedra" && escolhaMaquina === "tesoura") ||
+        (escolhaJogador === "papel" && escolhaMaquina === "pedra") ||
+        (escolhaJogador === "tesoura" && escolhaMaquina === "papel")
+      ) {
+        texto = `Você ganhou! ${emojis[escolhaJogador]} vs ${emojis[escolhaMaquina]}`;
+        classe = "ganhou";
+        placar.voce++;
+      } else {
+        texto = `Você perdeu! ${emojis[escolhaJogador]} vs ${emojis[escolhaMaquina]}`;
+        classe = "perdeu";
+        placar.maquina++;
+      }
+
+      resultEl.textContent = texto;
+      resultEl.className = classe;
+      resultEl.style.display = "block";
+
+      document.getElementById("pVoce").textContent = placar.voce;
+      document.getElementById("pMaquina").textContent = placar.maquina;
+      document.getElementById("pEmpate").textContent = placar.empate;
+    }
+  </script>
+</body>
+</html>

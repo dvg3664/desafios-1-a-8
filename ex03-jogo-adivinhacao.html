@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo de Adivinhação</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; }
+    h1 { font-size: 1.4rem; color: #1a3ec8; }
+    input { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; }
+    button { width: 100%; padding: 10px; background: #1a3ec8; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; margin-top: 8px; }
+    button:hover { background: #1430a0; }
+    #mensagem { margin-top: 16px; padding: 12px; border-radius: 6px; display: none; font-weight: bold; text-align: center; }
+    .errou { background: #ffeaea; color: #c0392b; border-left: 4px solid #c0392b; }
+    .acertou { background: #eaffea; color: #27ae60; border-left: 4px solid #27ae60; }
+    #tentativas { margin-top: 10px; color: #555; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <h1>Jogo de Adivinhação</h1>
+  <p>Tente adivinhar o número secreto entre 1 e 100.</p>
+
+  <input type="number" id="palpite" placeholder="Digite seu palpite" min="1" max="100">
+  <button onclick="adivinhar()">Tentar</button>
+  <button onclick="reiniciar()" style="background:#555; margin-top:6px;">Novo Jogo</button>
+
+  <div id="mensagem"></div>
+  <div id="tentativas"></div>
+
+  <script>
+    let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+    let tentativas = 0;
+    let jogoAtivo = true;
+
+    function adivinhar() {
+      if (!jogoAtivo) return;
+
+      const palpite = parseInt(document.getElementById("palpite").value);
+      const msgEl = document.getElementById("mensagem");
+      const tentEl = document.getElementById("tentativas");
+
+      if (isNaN(palpite) || palpite < 1 || palpite > 100) {
+        alert("Digite um número entre 1 e 100.");
+        return;
+      }
+
+      tentativas++;
+      msgEl.style.display = "block";
+
+      if (palpite < numeroSecreto) {
+        msgEl.textContent = "Muito baixo! Tente um número maior.";
+        msgEl.className = "errou";
+      } else if (palpite > numeroSecreto) {
+        msgEl.textContent = "Muito alto! Tente um número menor.";
+        msgEl.className = "errou";
+      } else {
+        msgEl.textContent = `🎉 Acertou! O número era ${numeroSecreto}.`;
+        msgEl.className = "acertou";
+        jogoAtivo = false;
+      }
+
+      tentEl.textContent = `Tentativas: ${tentativas}`;
+      document.getElementById("palpite").value = "";
+    }
+
+    function reiniciar() {
+      numeroSecreto = Math.floor(Math.random() * 100) + 1;
+      tentativas = 0;
+      jogoAtivo = true;
+      document.getElementById("mensagem").style.display = "none";
+      document.getElementById("tentativas").textContent = "";
+      document.getElementById("palpite").value = "";
+    }
+  </script>
+</body>
+</html>

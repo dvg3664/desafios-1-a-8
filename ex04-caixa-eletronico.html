@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Caixa Eletrônico</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; }
+    h1 { font-size: 1.4rem; color: #1a3ec8; }
+    input { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; }
+    button { width: 100%; padding: 10px; background: #1a3ec8; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; margin-top: 8px; }
+    button:hover { background: #1430a0; }
+    #resultado { margin-top: 16px; display: none; }
+    .nota { background: #f0f4ff; border-left: 4px solid #1a3ec8; padding: 10px 14px; margin: 6px 0; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Caixa Eletrônico</h1>
+  <p>Notas disponíveis: R$100, R$50, R$20, R$10 e R$5</p>
+
+  <input type="number" id="valor" placeholder="Valor do saque (múltiplo de 5)" min="5" step="5">
+  <button onclick="sacar()">Sacar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function sacar() {
+      let valor = parseInt(document.getElementById("valor").value);
+      const resultado = document.getElementById("resultado");
+
+      if (isNaN(valor) || valor <= 0 || valor % 5 !== 0) {
+        alert("Digite um valor válido e múltiplo de 5.");
+        return;
+      }
+
+      const notas = [100, 50, 20, 10, 5];
+      let html = "";
+
+      for (const nota of notas) {
+        const quantidade = Math.floor(valor / nota);
+        valor = valor % nota;
+        if (quantidade > 0) {
+          html += `<div class="nota">${quantidade} nota(s) de R$${nota}</div>`;
+        }
+      }
+
+      resultado.innerHTML = html;
+      resultado.style.display = "block";
+    }
+  </script>
+</body>
+</html>
